@@ -1,0 +1,223 @@
+/* ─────────────────────────────────────────────────────────────
+   순복음춘천교회 — 사이트 공유 디자인 시스템 (2단계)
+   ★SEE-01(사이트 레벨): 색·서체·간격·컴포넌트를 이 한 파일에 정의해 모든 페이지가 참조.
+     한 곳(여기)만 고치면 전체 페이지가 따라온다.
+   색=파란색 계열(오너) · 표어=결 "모든 민족을 제자 삼는 교회"(오너) · 로고=교회 실제 원본.
+   대비 실측: 모든 텍스트 조합 WCAG 4.5:1 이상. 고령 성도 기준 대형 서체·48px+ 터치.
+   ★의도적 단일(밝은) 테마. 한글 웹폰트는 CSP상 인라인 불가 → 시스템 한글 스택.
+──────────────────────────────────────────────────────────────── */
+:root{
+  --navy:#12305f; --blue:#1b4f9c; --blue-hover:#173f7d; --blue-deep:#0b2242;
+  --tint:#eef3fb; --line:#c9d8ef; --ink:#17202e; --ink-soft:#41506a;
+  --hero-eyebrow:#e6d6a8; --hero-sub:#dfe8f7; --footer-fg:#dbe6fb; --footer-link:#cfe0fb;
+  --gold:#c8a24a; --paper:#ffffff; --cta-ink:#3a2a06;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+  --fs-xs:14px; --fs-sm:16px; --fs-base:20px; --fs-lead:22px; --fs-h2:30px; --fs-h1:clamp(34px,6vw,52px);
+  --sp1:8px; --sp2:16px; --sp3:24px; --sp4:40px; --sp5:64px;
+  --r-sm:10px; --r-md:12px; --r-lg:16px; --tap:52px; --maxw:1080px;
+}
+:root[data-theme="dark"]{ color-scheme:light; }
+
+*{box-sizing:border-box}
+body{font-family:var(--font); font-size:var(--fs-base); line-height:1.7; color:var(--ink); background:var(--paper); margin:0; -webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{text-wrap:balance}
+a{color:var(--blue); text-underline-offset:3px}
+/* 포커스 링 — 양쪽 배경에서 3:1 통과: 금색(어두운 배경 6.6:1) + 딥네이비 후광(흰 배경 15.9:1) */
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--gold); outline-offset:2px; box-shadow:0 0 0 4px var(--blue-deep); border-radius:3px}
+img{max-width:100%; height:auto; display:block}
+[id]{scroll-margin-top:88px}        /* sticky 헤더 아래로 앵커·건너뛰기 착지 */
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--sp3)}
+.skip{position:absolute; left:-9999px; top:0; background:var(--navy); color:var(--paper); padding:12px 16px; z-index:100; border-radius:0 0 var(--r-sm) 0}
+.skip:focus{left:0; top:0}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0)}
+main:focus{outline:none}
+/* 유틸(토큰 참조 — 인라인 대체) */
+.muted{color:var(--ink-soft)} .mb2{margin-bottom:var(--sp2)} .mt5{margin-top:var(--sp5)}
+.tc{text-align:center} .cardlink{text-decoration:none}
+.mt1{margin-top:var(--sp1)} .mt2{margin-top:var(--sp2)} .mt3{margin-top:var(--sp3)}
+.gap4{gap:var(--sp4)} .tr{text-align:right; font-size:var(--fs-sm)}
+
+/* 모바일 압축 핵심정보(히어로 직후 · 폴드 안 보장 · USE-11). 데스크톱 숨김 */
+.keyinfo{display:none}
+.keyinfo .card{margin-top:var(--sp3)}
+.keyinfo .kline{display:flex; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px solid var(--tint); font-size:var(--fs-base)}
+.keyinfo .kline:last-child{border-bottom:0}
+.keyinfo .kl{font-weight:800; color:var(--navy); min-width:72px}
+.keyinfo .kbtns{display:flex; gap:var(--sp2); flex-wrap:wrap; margin-top:var(--sp2)}
+.keyinfo .kbtns .btn{margin-top:0}
+
+/* PAS-02 여정 현재/남음 표지 */
+.journey .step.now{border-color:var(--blue); box-shadow:0 0 0 2px var(--blue) inset}
+.journey .badge{display:inline-block; font-size:var(--fs-xs); font-weight:800; border-radius:999px; padding:2px 10px; margin-bottom:8px}
+.journey .badge.here{background:var(--blue); color:var(--paper)}
+.journey .badge.next{background:var(--tint); color:var(--ink-soft); border:1px solid var(--line)}
+
+/* ── 상단 바 + 내비 ── */
+.top{border-bottom:1px solid var(--line); background:var(--paper); position:sticky; top:0; z-index:50}
+.top .wrap{display:flex; align-items:center; justify-content:space-between; min-height:76px; gap:var(--sp2)}
+.brand{display:flex; align-items:center; text-decoration:none; flex:0 0 auto}
+.brandlogo{height:48px; width:auto; display:block}
+nav.desktop{display:flex; gap:1px; flex-wrap:nowrap}
+nav.desktop>.item{position:relative}
+nav.desktop>.item>a{display:inline-flex; align-items:center; min-height:var(--tap); padding:0 11px; border-radius:var(--r-sm); color:var(--navy); font-weight:700; text-decoration:none; font-size:var(--fs-sm); white-space:nowrap}
+nav.desktop>.item>a[aria-current="page"], nav.desktop>.item>a.active{background:var(--navy); color:var(--paper)}
+nav.desktop>.item>a:hover{background:var(--tint)}
+nav.desktop>.item>a[aria-current="page"]:hover, nav.desktop>.item>a.active:hover{background:var(--navy)}
+/* 드롭다운 (hover + focus-within, JS 없음) */
+nav.desktop .sub{position:absolute; left:0; top:100%; min-width:200px; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); box-shadow:0 14px 30px rgba(11,34,66,.14); padding:6px; display:none; z-index:60}
+nav.desktop .item:hover .sub, nav.desktop .item:focus-within .sub{display:block}
+nav.desktop .sub a{display:flex; align-items:center; min-height:44px; padding:0 12px; border-radius:8px; color:var(--navy); font-weight:600; text-decoration:none; font-size:var(--fs-sm)}
+nav.desktop .sub a:hover{background:var(--tint)}
+/* 모바일 메뉴 (native details) */
+.mnav{display:none}
+.mnav>summary{list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px; min-height:var(--tap); padding:0 14px; border:1px solid var(--line); border-radius:var(--r-sm); color:var(--navy); font-weight:700; white-space:nowrap}
+.mnav>summary::-webkit-details-marker{display:none}
+.mnav>summary svg{width:22px; height:22px; flex:0 0 auto}   /* USE-04: 크기 미지정 시 300×150 방지 */
+.mnav[open]>summary{background:var(--tint)}
+.mnav .sheet{position:absolute; left:0; right:0; top:100%; background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); box-shadow:0 12px 24px rgba(11,34,66,.12); z-index:40; padding:var(--sp1) var(--sp3); max-height:70vh; overflow-y:auto}
+.mnav .sheet a{display:flex; align-items:center; min-height:var(--tap); color:var(--navy); font-weight:600; text-decoration:none; border-bottom:1px solid var(--tint)}
+.mnav .sheet a.head{font-weight:800; color:var(--navy); margin-top:6px}
+.mnav .sheet a.head.active, .mnav .sheet a[aria-current="page"]{color:var(--blue); font-weight:800; border-left:4px solid var(--blue); padding-left:12px}
+.mnav .sheet a.child[aria-current="page"]{color:var(--blue); font-weight:800; border-left:4px solid var(--blue); padding-left:12px}   /* 특이도 우선 + 비색상 좌측선 */
+.mnav .sheet a.head.active{font-weight:800; border-left:4px solid var(--blue); padding-left:12px}   /* 그룹 부모 비색상 표지 */
+nav.desktop .sub a[aria-current="page"]{background:var(--tint); font-weight:800; border-left:4px solid var(--blue)}
+.mnav .sheet a.child{padding-left:16px; font-weight:500; color:var(--ink-soft)}
+.mnav .sheet a:last-child{border-bottom:0}
+
+/* ── 홈 히어로(표어) + 첫화면 카드 (클래스로 — 인라인 금지·SEE-01) ── */
+.hometop{position:relative; background:var(--blue-deep); color:var(--paper); text-align:center; padding:var(--sp5) 0 calc(var(--sp5) + var(--sp4)); overflow:hidden}
+.hometop::before{content:""; position:absolute; inset:0; background:radial-gradient(1200px 380px at 50% -8%, rgba(200,162,74,.18), transparent 60%); pointer-events:none}
+.hometop .rule{width:56px; height:3px; background:var(--gold); margin:0 auto var(--sp3); border-radius:2px}
+.hometop .eyebrow{font-size:var(--fs-lead); color:var(--hero-eyebrow); letter-spacing:.04em; margin-bottom:var(--sp2)}
+.hometop h1{font-size:clamp(36px,7.5vw,64px); font-weight:800; line-height:1.22; letter-spacing:-.015em}
+.hometop h1 .em{color:var(--gold)}
+.hometop .sub{margin-top:var(--sp3); font-size:var(--fs-lead); color:var(--hero-sub); max-width:38ch; margin-inline:auto}
+.homecore{margin-top:calc(var(--sp5) * -1); position:relative; z-index:2}
+.welcome-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:var(--sp4); align-items:center}
+.steps{background:var(--tint); border-left:4px solid var(--gold); border-radius:var(--r-lg); padding:var(--sp3)}
+.steps ol{padding-left:1.2em} .steps li{padding:8px 0; color:var(--navy)}
+.journey{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp2); margin-top:var(--sp3)}
+.journey .step{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--sp3)}
+.journey .step .n{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--blue); color:var(--paper); font-weight:800; margin-bottom:10px}
+.journey .step h3{font-size:var(--fs-lead); color:var(--navy); margin-bottom:6px}
+
+/* ── 페이지 히어로(하위 페이지용 · 홈보다 낮음) ── */
+.pagehero{background:var(--blue-deep); color:var(--paper); padding:var(--sp4) 0}
+.pagehero .rule{width:48px; height:3px; background:var(--gold); border-radius:2px; margin-bottom:var(--sp2)}
+.pagehero h1{font-size:var(--fs-h1); font-weight:800; line-height:1.2}
+.pagehero p{margin-top:var(--sp2); font-size:var(--fs-lead); color:var(--hero-sub); max-width:52ch}
+.crumb{color:var(--hero-sub); font-size:var(--fs-sm); margin-bottom:var(--sp2)}
+.crumb a{color:var(--footer-link)}
+
+/* ── 공통 섹션/카드/버튼 ── */
+main{display:block}
+.section{padding:var(--sp5) 0}
+.section.tint{background:var(--tint)}
+.section h2{font-size:var(--fs-h2); color:var(--navy); margin-bottom:var(--sp3)}
+.lead{font-size:var(--fs-lead)}
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--sp3); box-shadow:0 18px 44px rgba(11,34,66,.10)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp3)}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp3)}
+.card h3{font-size:var(--fs-lead); color:var(--navy); display:flex; align-items:center; gap:10px; margin-bottom:var(--sp2)}
+.card h3 svg{width:28px; height:28px; color:var(--blue); flex:0 0 auto}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:var(--tap); padding:0 24px; margin-top:var(--sp2); background:var(--blue); color:var(--paper); font-weight:700; font-size:var(--fs-base); border-radius:var(--r-md); text-decoration:none; border:0; cursor:pointer}
+.btn:hover{background:var(--blue-hover)}
+.btn.ghost{background:var(--paper); color:var(--blue); border:2px solid var(--blue)}
+.note{font-size:var(--fs-sm); color:var(--ink-soft); margin-top:14px; line-height:1.55}
+.tag{display:inline-block; font-size:var(--fs-sm); font-weight:700; color:var(--navy); background:var(--tint); border:1px solid var(--line); border-radius:999px; padding:3px 12px}
+.tag.soon{font-size:var(--fs-xs); color:var(--ink-soft); background:var(--paper)}
+/* 준비중 내비 항목 — 링크 아님(오해 방지) */
+nav.desktop .sub .navsoon{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; padding:0 12px; color:var(--ink-soft); font-size:var(--fs-sm)}
+.mnav .sheet .navsoon{display:flex; align-items:center; justify-content:space-between; min-height:var(--tap); color:var(--ink-soft); border-bottom:1px solid var(--tint); padding-left:16px}
+
+/* 예배 시간표 */
+.svc{list-style:none; padding:0}
+.svc li{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:1px solid var(--tint); font-size:var(--fs-lead)}
+.svc li:last-child{border-bottom:0}
+.svc .name{font-weight:700; color:var(--navy)}
+.svc .time{font-variant-numeric:tabular-nums; font-weight:700; text-align:right}
+.tel{display:flex; align-items:center; gap:10px; margin-top:var(--sp2); font-size:var(--fs-lead)}
+.tel svg{width:24px; height:24px; color:var(--blue); flex:0 0 auto}
+.tel a{font-weight:700; font-variant-numeric:tabular-nums}
+
+/* 준비중(연동 예정) 표시 — 정직 */
+.soon{background:var(--tint); border:1px dashed var(--line); border-radius:var(--r-lg); padding:var(--sp4); text-align:center; color:var(--ink-soft)}
+.soon strong{color:var(--navy); font-size:var(--fs-lead)}
+
+/* ── 푸터 ── */
+footer.site{background:var(--blue-deep); color:var(--footer-fg); padding:var(--sp4) 0; margin-top:var(--sp5); font-size:18px; line-height:1.8}
+footer.site .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--sp3)}
+footer.site strong{color:var(--paper); font-size:20px}
+footer.site a{color:var(--footer-link)}
+footer.site .cols{display:flex; gap:var(--sp5); flex-wrap:wrap}
+
+/* ── 상단 강조 버튼 (처음 오셨나요 · 온라인 예배) ── */
+.cta-wrap{display:flex; gap:8px; align-items:center}
+.cta{display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:var(--r-sm); font-weight:800; font-size:var(--fs-sm); text-decoration:none}
+.cta.first{background:var(--gold); color:var(--cta-ink); white-space:nowrap}  /* 골드 — 처음 오셨나요 (실측 5.76:1) */
+.cta.online{background:var(--paper); color:var(--blue); border:2px solid var(--blue); white-space:nowrap}  /* 온라인 예배 */
+.cta:hover{filter:brightness(.96)}
+
+/* ── 핵심 사역 4방향 ── */
+.ministry{display:grid; grid-template-columns:repeat(2,1fr); gap:var(--sp3)}
+.ministry .m{background:var(--paper); border:1px solid var(--line); border-left:5px solid var(--gold); border-radius:var(--r-lg); padding:var(--sp3)}
+.ministry .m h3{font-size:var(--fs-lead); color:var(--navy); margin-bottom:8px}
+.ministry .m p{color:var(--ink)}
+
+/* ── 대상별 빠른 안내 카드 ── */
+.audience{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp2)}
+.audience .a{display:flex; flex-direction:column; gap:6px; min-height:104px; justify-content:center; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; color:var(--navy); font-weight:700; text-decoration:none}
+/* .audience .a 는 비링크 — hover 강조 없음(클릭 오인 방지) */
+.audience .a small{font-weight:500; color:var(--ink-soft); font-size:var(--fs-sm)}
+
+/* ── 정체성 3문장 밴드 ── */
+.creed{background:var(--blue-deep); color:var(--paper)}
+.creed .wrap{padding:var(--sp4) var(--sp3); display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp3)}
+.creed .c{border-top:3px solid var(--gold); padding-top:var(--sp2); font-size:var(--fs-lead); line-height:1.5}
+
+/* ── FAQ ── */
+.faq details{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); margin-bottom:12px}
+.faq summary{cursor:pointer; list-style:none; padding:16px var(--sp3); min-height:var(--tap); display:flex; align-items:center; font-weight:700; color:var(--navy); font-size:var(--fs-lead)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋"; margin-left:auto; color:var(--blue); font-weight:800}
+.faq details[open] summary::after{content:"－"}
+.faq details[open] summary{border-bottom:1px solid var(--tint)}
+.faq .ans{padding:16px var(--sp3); color:var(--ink); font-size:var(--fs-base)}
+
+/* ── 기도·돌봄 밴드 ── */
+.care{background:var(--tint); border-radius:var(--r-lg); padding:var(--sp4); text-align:center}
+.care h2{color:var(--navy)}
+.care .cbtns{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:var(--sp3)}
+
+/* ── 모바일 하단 고정 메뉴 ── */
+.botbar{display:none}
+
+/* ── 반응형 ── */
+@media (max-width:1200px){
+  :root{--fs-base:19px; --fs-lead:20px; --fs-h2:26px}
+  nav.desktop{display:none}
+  .mnav{display:block}
+  .grid2,.grid3{grid-template-columns:1fr}
+  footer.site .cols{gap:var(--sp3)}
+  /* USE-11: 모바일은 히어로 직후 압축 핵심정보(주소 최상단·폴드 안 보장), 전체 카드 숨김 */
+  .hometop{padding:var(--sp2) 0 var(--sp3)}
+  .hometop h1{font-size:clamp(26px,7.5vw,34px)}
+  .hometop .sub{font-size:var(--fs-sm); margin-top:var(--sp2)}
+  .homecore{display:none}
+  .keyinfo{display:block; margin-top:calc(var(--sp3) * -1); position:relative; z-index:2}
+  .keyinfo .card{padding:var(--sp2) var(--sp3)}
+  .keyinfo .kline{padding:6px 0; font-size:var(--fs-sm)}
+  .welcome-grid{grid-template-columns:1fr}
+  .journey{grid-template-columns:1fr}
+  .ministry{grid-template-columns:1fr}
+  .audience{grid-template-columns:repeat(2,1fr)}
+  .creed .wrap{grid-template-columns:1fr; gap:var(--sp2)}
+  .cta-wrap{display:none}                 /* 강조버튼은 데스크톱 헤더에만(모바일은 하단바) */
+  body{padding-bottom:64px}               /* 하단 고정바 공간 */
+  .botbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:80; background:var(--paper); border-top:1px solid var(--line); box-shadow:0 -6px 18px rgba(11,34,66,.08)}
+  .botbar a{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:60px; color:var(--navy); text-decoration:none; font-size:13px; font-weight:700; padding:0 2px}
+  .botbar a svg{width:22px; height:22px}
+  .botbar a[aria-current]{color:var(--blue); font-weight:800; border-top:3px solid var(--blue); margin-top:-1px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
